@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Add product · Inventory Manager</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="{{ url_for('index') }}">Inventory Manager</a>
+        <nav aria-label="Main navigation">
+            <a href="{{ url_for('index') }}">Dashboard</a>
+            <a href="{{ url_for('add_product') }}">Add product</a>
+            <a href="{{ url_for('alerts') }}">Low-stock alerts</a>
+        </nav>
+    </header>
+    <main class="page narrow-page">
+        <a class="back-link" href="{{ url_for('index') }}">&larr; Dashboard</a>
+        <section class="panel form-panel">
+            <p class="eyebrow">Product catalog</p>
+            <h1>Add a product</h1>
+            <p class="muted">Enter the product details and starting quantity.</p>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="messages" aria-live="polite">
+                        {% for category, message in messages %}
+                            <p class="message message-{{ category }}">{{ message }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+            <form class="stacked-form" action="{{ url_for('add_product') }}" method="post">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" autocomplete="off" required>
+
+                <label for="category">Category</label>
+                <input id="category" name="category" type="text" required>
+
+                <label for="price">Price</label>
+                <input id="price" name="price" type="number" min="0" step="any" required>
+
+                <label for="initial_stock">Initial stock</label>
+                <input id="initial_stock" name="initial_stock" type="number" min="0" step="1" required>
+
+                <div class="form-actions">
+                    <button class="button button-primary" type="submit">Save product</button>
+                    <a class="button button-quiet" href="{{ url_for('index') }}">Cancel</a>
+                </div>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
